@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Result | Elevate Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Elevate Me</a>
+    <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+</nav>
+
+<main class="result-container">
+    <p class="eyebrow">YOUR PERSONALITY DISCOVERY</p>
+    <h1>You are a</h1>
+    <h2 class="personality-name">{{ personality }}</h2>
+
+    <p class="result-description">{{ details.description }}</p>
+
+    <div class="result-grid">
+        <div class="result-card">
+            <h3>Your strengths</h3>
+            <p>{{ details.strengths }}</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Areas to improve</h3>
+            <p>{{ details.improve }}</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Suggestions for growth</h3>
+            <p>{{ details.suggestion }}</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('quiz') }}" class="btn">Retake Quiz</a>
+    <a href="{{ url_for('dashboard') }}" class="secondary-link">Back to Dashboard</a>
+</main>
+
+</body>
+</html>

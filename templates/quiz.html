@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personality Quiz | Elevate Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="quiz-card">
+    <a class="logo" href="{{ url_for('dashboard') }}">Elevate Me</a>
+
+    <p class="eyebrow">QUESTION {{ index + 1 }} OF {{ total }}</p>
+
+    <div class="progress-track">
+        <div class="progress-fill" style="width: {{ ((index + 1) / total) * 100 }}%"></div>
+    </div>
+
+    <h1>{{ question["question"] }}</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="hidden" name="index" value="{{ index }}">
+
+        <div class="options">
+            {% for option, category in question["options"] %}
+            <label class="option">
+                <input type="radio" name="answer" value="{{ category }}"
+                    {% if selected == category %}checked{% endif %} required>
+                <span>{{ option }}</span>
+            </label>
+            {% endfor %}
+        </div>
+
+        <div class="quiz-navigation">
+            {% if index > 0 %}
+            <button type="submit" name="action" value="previous" class="btn btn-secondary">
+                Previous
+            </button>
+            {% endif %}
+
+            <button type="submit" name="action" value="next" class="btn">
+                {% if index == total - 1 %}Finish Quiz{% else %}Next Question{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

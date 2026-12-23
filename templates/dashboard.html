@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Elevate Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Elevate Me</a>
+    <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+</nav>
+
+<main class="dashboard">
+    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+    <h1>Hello, {{ session["user_name"] }}!</h1>
+    <p class="hero-description">
+        Every step towards understanding yourself is a step towards growth.
+    </p>
+
+    <div class="dashboard-card">
+        <h2>Your personality journey</h2>
+        <p>Answer 10 questions to discover your personality profile.</p>
+        <a href="{{ url_for('quiz') }}" class="btn">Start Personality Quiz</a>
+    </div>
+
+    {% if result %}
+    <div class="dashboard-card">
+        <h2>Your previous result</h2>
+        <p>Your previous personality type was {{ result["personality"] }}.</p>
+        <a href="{{ url_for('result') }}" class="secondary-link">View Result</a>
+    </div>
+    {% endif %}
+</main>
+
+</body>
+</html>
