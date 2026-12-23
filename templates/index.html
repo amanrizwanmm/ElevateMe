@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate Me | Discover Yourself</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="logo" href="/">Elevate Me</a>
+    <div>
+        <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-small">Get Started</a>
+    </div>
+</nav>
+
+<main class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+        <h1>Discover the person<br>you are <span>meant to be.</span></h1>
+        <p class="hero-description">
+            Understand your personality, recognise your strengths,
+            and discover new ways to grow.
+        </p>
+        <a href="{{ url_for('register') }}" class="btn">Discover Yourself</a>
+        <a href="{{ url_for('login') }}" class="secondary-link">Already have an account? Login</a>
+    </div>
+</main>
+
+<section class="info-section">
+    <h2>Get to know yourself better.</h2>
+    <p>Answer simple questions and explore your personality profile.</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Discover</h3>
+            <p>Explore your personality and preferences.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Understand</h3>
+            <p>Recognise your strengths and growth areas.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Grow</h3>
+            <p>Find suggestions to support your development.</p>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 Elevate Me. Discover. Understand. Grow.</footer>
+
+</body>
+</html>

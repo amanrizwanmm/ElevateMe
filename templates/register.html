@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Elevate Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-card">
+    <a class="logo" href="/">Elevate Me</a>
+    <h1>Create your account</h1>
+    <p>Start your journey of self-discovery.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Full name</label>
+        <input type="text" name="name" placeholder="Enter your name" required>
+
+        <label>Email address</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+
+        <button type="submit" class="btn full-width">Create Account</button>
+    </form>
+
+    <p class="auth-bottom">
+        Already registered? <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</div>
+
+</body>
+</html>
