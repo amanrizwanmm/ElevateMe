@@ -386,3 +386,180 @@ input:focus {
         margin: 30px auto;
     }
 }
+
+/* Personality History */
+
+.history-card h2 {
+    color: var(--purple-dark);
+    margin-bottom: 8px;
+}
+
+.history-list {
+    margin-top: 20px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    margin-top: 12px;
+    background: #f8f5ff;
+    border: 1px solid #eee6ff;
+    border-radius: 12px;
+}
+
+.history-item h3 {
+    color: var(--purple-dark);
+    font-size: 17px;
+}
+
+.history-item span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.latest-badge,
+.previous-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.history-item .latest-badge {
+    background: #e9ddff;
+    color: #6037c7;
+}
+
+.history-item .previous-badge {
+    background: #eeeaf5;
+    color: #77738a;
+}
+
+/* Improved Responsive Design */
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 14px 5%;
+        min-height: 65px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-link {
+        margin-right: 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 65px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .info-section {
+        padding: 45px 6%;
+    }
+
+    .dashboard {
+        padding: 40px 6%;
+    }
+
+    .dashboard h1 {
+        font-size: 30px;
+    }
+
+    .dashboard-card,
+    .feature-card,
+    .result-card {
+        padding: 22px;
+    }
+
+    .quiz-navigation {
+        flex-direction: column;
+    }
+
+    .quiz-navigation .btn {
+        width: 100%;
+    }
+
+    .personality-name {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .auth-card,
+    .quiz-card {
+        padding: 22px 18px;
+    }
+
+    .history-item {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .history-item h3 {
+        font-size: 15px;
+    }
+
+    .latest-badge,
+    .previous-badge {
+        font-size: 11px !important;
+        padding: 5px 8px;
+    }
+
+    .dashboard-card {
+        padding: 19px;
+    }
+}
+
+/* Personality History Page */
+
+.history-page {
+    max-width: 850px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.history-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.history-heading h1 {
+    color: var(--purple-dark);
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.history-heading > p:last-child {
+    color: var(--muted);
+}
+
+.history-back {
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .history-page {
+        margin: 30px auto;
+        padding: 15px;
+    }
+
+    .history-heading h1 {
+        font-size: 28px;
+    }
+}
+

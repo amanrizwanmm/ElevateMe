@@ -20,6 +20,16 @@
     <p class="hero-description">
         Every step towards understanding yourself is a step towards growth.
     </p>
+    <div class="dashboard-card">
+    <h2>Personality Development</h2>
+    <p>
+        Build on your strengths, improve your abilities
+        and take the next step in your personal growth.
+    </p>
+    <a href="{{ url_for('development') }}" class="btn">
+        Explore Development Plan
+    </a>
+</div>
 
     <div class="dashboard-card">
         <h2>Your personality journey</h2>
@@ -27,13 +37,23 @@
         <a href="{{ url_for('quiz') }}" class="btn">Start Personality Quiz</a>
     </div>
 
-    {% if result %}
-    <div class="dashboard-card">
-        <h2>Your previous result</h2>
-        <p>Your previous personality type was {{ result["personality"] }}.</p>
-        <a href="{{ url_for('result') }}" class="secondary-link">View Result</a>
-    </div>
-    {% endif %}
+    
+
+<div class="dashboard-card history-card">
+    <h2>Your Personality History</h2>
+    <p>
+        View your previous personality quiz results
+        and explore how your results have changed.
+    </p>
+
+    <a href="{{ url_for('personality_history') }}" class="btn">
+        View History
+    </a>
+</div>
+
+
+
+    
 </main>
 
 </body>
