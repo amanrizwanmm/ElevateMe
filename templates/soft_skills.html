@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft Skills Assessment | ElevateMe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">ElevateMe</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+    </div>
+</nav>
+
+<main class="module-page">
+
+    <div class="module-heading">
+        <p class="eyebrow">KNOW YOUR STRENGTHS</p>
+        <h1>Soft Skills Assessment</h1>
+        <p>Explore your communication, leadership, teamwork and problem-solving skills.</p>
+    </div>
+
+    <div class="skill-intro-grid">
+
+        <div class="skill-intro-card">
+            <span>💬</span>
+            <h3>Communication</h3>
+            <p>Expressing ideas and listening effectively.</p>
+        </div>
+
+        <div class="skill-intro-card">
+            <span>👑</span>
+            <h3>Leadership</h3>
+            <p>Taking responsibility and guiding others.</p>
+        </div>
+
+        <div class="skill-intro-card">
+            <span>🤝</span>
+            <h3>Teamwork</h3>
+            <p>Cooperating and working with others.</p>
+        </div>
+
+        <div class="skill-intro-card">
+            <span>🧩</span>
+            <h3>Problem-solving</h3>
+            <p>Analysing challenges and finding solutions.</p>
+        </div>
+
+    </div>
+
+    <section class="module-card assessment-card">
+
+        <div class="assessment-heading">
+            <h2>Assessment Questions</h2>
+            <span class="question-count">12 Questions</span>
+        </div>
+
+        <p class="module-description">
+            Select the answer that best describes you.
+        </p>
+
+        <form method="POST" id="skillsForm">
+
+            {% for question in questions %}
+
+                {% if loop.first or question.skill != questions[loop.index0 - 1].skill %}
+                    <div class="assessment-section">
+                        <h3>{{ question.skill }}</h3>
+                    </div>
+                {% endif %}
+
+                <div class="assessment-question">
+
+                    <h4>
+                        {{ loop.index }}. {{ question.question }}
+                    </h4>
+
+                    <div class="assessment-options">
+
+                        {% for option in question.options %}
+
+                            <label class="assessment-option">
+                                <input type="radio"
+                                       name="{{ question.id }}"
+                                       value="{{ loop.index }}"
+                                       required>
+
+                                <span>{{ option }}</span>
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn full-width">
+                Submit Assessment
+            </button>
+
+        </form>
+
+    </section>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>

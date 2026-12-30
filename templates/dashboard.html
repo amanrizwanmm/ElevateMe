@@ -38,31 +38,36 @@
     <a href="{{ url_for('development') }}" class="btn">
         Explore Development Plan
     </a>
+    
+</div>
+<div class="dashboard-card">
+    <h2> Personal Schedule Planner</h2>
+    <p>
+        Organise your daily activities, manage your time
+        and plan your upcoming tasks.
+    </p>
+    <a href="{{ url_for('schedule') }}" class="btn">
+        Open Schedule Planner
+    </a>
 </div>
 
+<div class="dashboard-card">
+    <h2> Soft Skills Assessment</h2>
+    <p>
+        Evaluate your communication, leadership,
+        teamwork and problem-solving skills.
+    </p>
+    <a href="{{ url_for('soft_skills') }}" class="btn">
+        Start Assessment
+    </a>
+</div>
     <div class="dashboard-card">
         <h2>Your personality journey</h2>
         <p>Answer 10 questions to discover your personality profile.</p>
         <a href="{{ url_for('quiz') }}" class="btn">Start Personality Quiz</a>
     </div>
 
-    
 
-<div class="dashboard-card history-card">
-    <h2>Your Personality History</h2>
-    <p>
-        View your previous personality quiz results
-        and explore how your results have changed.
-    </p>
-
-    <a href="{{ url_for('personality_history') }}" class="btn">
-        View History
-    </a>
-</div>
-
-
-
-    
 </main>
 
 </body>

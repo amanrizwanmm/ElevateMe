@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Soft Skills Results | ElevateMe</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">ElevateMe</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+    </div>
+</nav>
+
+<main class="module-page">
+
+    <div class="module-heading">
+        <p class="eyebrow">YOUR ASSESSMENT</p>
+        <h1>Soft Skills Results</h1>
+        <p>Here is an overview of your self-assessment scores.</p>
+    </div>
+
+    <div class="skill-result-grid">
+
+        {% for skill, score in skills %}
+
+        <div class="skill-result-card">
+
+            <h3>{{ skill }}</h3>
+
+            <div class="skill-score">
+                {{ score }}<span>%</span>
+            </div>
+
+            <div class="skill-progress">
+                <div class="skill-progress-fill"
+                     style="width: {{ score }}%;">
+                </div>
+            </div>
+
+            <p>{{ suggestions[skill] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <section class="module-card chart-card">
+
+        <h2>Your Skills Overview</h2>
+
+        <p class="module-description">
+            Compare your scores across the four skill categories.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="skillsChart"></canvas>
+        </div>
+
+    </section>
+
+    <div class="result-actions">
+
+        <a href="{{ url_for('soft_skills') }}" class="btn">
+            Retake Assessment
+        </a>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+<script>
+const skillNames = {{ skills | map(attribute=0) | list | tojson }};
+const skillScores = {{ skills | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("skillsChart"), {
+    type: "bar",
+
+    data: {
+        labels: skillNames,
+
+        datasets: [{
+            label: "Skill Score",
+            data: skillScores,
+            backgroundColor: [
+                "#8054e9",
+                "#9b7aef",
+                "#b39af3",
+                "#d0c0fa"
+            ],
+            borderRadius: 8,
+            borderSkipped: false
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    callback: function(value) {
+                        return value + "%";
+                    }
+                }
+            }
+        },
+
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

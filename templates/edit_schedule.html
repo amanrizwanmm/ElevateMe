@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Activity | ElevateMe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">ElevateMe</a>
+    <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+</nav>
+
+<main class="module-page edit-page">
+
+    <div class="module-card">
+        <p class="eyebrow">YOUR SCHEDULE</p>
+        <h1>Edit Activity</h1>
+
+        <form method="POST" class="module-form">
+
+            <label>Activity Title</label>
+            <input type="text" name="title"
+                   value="{{ activity['title'] }}"
+                   required maxlength="100">
+
+            <label>Description</label>
+            <textarea name="description"
+                      rows="4">{{ activity['description'] or '' }}</textarea>
+
+            <label>Date</label>
+            <input type="date" name="activity_date"
+                   value="{{ activity['activity_date'] }}"
+                   required>
+
+            <label>Time</label>
+            <input type="time" name="activity_time"
+                   value="{{ activity['activity_time'] }}"
+                   required>
+
+            <button type="submit" class="btn full-width">
+                Save Changes
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('schedule') }}" class="back-link">
+            ← Back to Schedule
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

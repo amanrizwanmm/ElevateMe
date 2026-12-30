@@ -27,6 +27,19 @@
             <label>Email Address</label>
             <input type="email"
                    value="{{ user['email'] }}" disabled>
+    <div class="dashboard-card">
+    <h2>My Current Personality</h2>
+
+    {% if personality %}
+        <h3>{{ personality['personality'] }}</h3>
+        <p>Your latest personality quiz result.</p>
+    {% else %}
+        <p>No personality result found. Please complete the quiz.</p>
+        <a href="{{ url_for('quiz') }}" class="btn">
+            Take Personality Quiz
+        </a>
+    {% endif %}
+</div>
 
             <button type="submit" class="btn full-width">
                 Update Profile

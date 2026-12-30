@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Planner | ElevateMe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="logo">ElevateMe</a>
+    <div>
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+        <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+    </div>
+</nav>
+
+<main class="module-page">
+
+    <div class="module-heading">
+        <p class="eyebrow">PLAN YOUR DAY</p>
+        <h1>Personal Schedule Planner</h1>
+        <p>Organise your activities and make time for your personal growth.</p>
+    </div>
+
+    <div class="schedule-layout">
+
+        <section class="module-card">
+            <h2>Add New Activity</h2>
+            <p class="module-description">
+                Create a new activity for your schedule.
+            </p>
+
+            <form method="POST" class="module-form">
+
+                <label>Activity Title</label>
+                <input type="text" name="title"
+                       placeholder="Example: Reading practice"
+                       required maxlength="100">
+
+                <label>Description</label>
+                <textarea name="description"
+                          placeholder="Write a short description..."
+                          rows="4"></textarea>
+
+                <label>Date</label>
+                <input type="date" name="activity_date" required>
+
+                <label>Time</label>
+                <input type="time" name="activity_time" required>
+
+                <button type="submit" class="btn full-width">
+                    + Add Activity
+                </button>
+
+            </form>
+        </section>
+
+        <section class="module-card">
+            <h2>Your Activities</h2>
+            <p class="module-description">
+                Your scheduled activities appear here.
+            </p>
+
+            {% if activities %}
+
+                <div class="activity-list">
+
+                    {% for activity in activities %}
+
+                    <div class="activity-card">
+
+                        <div class="activity-details">
+                            <h3>{{ activity["title"] }}</h3>
+
+                            {% if activity["description"] %}
+                                <p>{{ activity["description"] }}</p>
+                            {% endif %}
+
+                            <div class="activity-meta">
+                                <span>
+                                    <i class="icon">📅</i>
+                                    {{ activity["activity_date"] }}
+                                </span>
+
+                                <span>
+                                    <i class="icon">🕒</i>
+                                    {{ activity["activity_time"] }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="activity-actions">
+
+                            <a href="{{ url_for('edit_schedule', activity_id=activity['id']) }}"
+                               class="edit-link">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete_schedule', activity_id=activity['id']) }}"
+                                  onsubmit="return confirm('Delete this activity?');">
+
+                                <button type="submit" class="delete-link">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div class="empty-icon">📅</div>
+                    <h3>No activities yet</h3>
+                    <p>Add your first activity using the form.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>
