@@ -10,8 +10,17 @@
 <body>
 
 <nav class="navbar">
-    <a class="logo" href="/">Elevate Me</a>
-    <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+    <a href="/" class="logo">Elevate Me</a>
+
+    <div>
+        <a href="{{ url_for('profile') }}" class="nav-link">
+            My Profile
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="nav-link">
+            Logout
+        </a>
+    </div>
 </nav>
 
 <main class="dashboard">

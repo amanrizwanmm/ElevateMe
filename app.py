@@ -288,6 +288,32 @@ def personality_history():
     return render_template("history.html", history=history)
 
 
+# USER PROFILE
+@app.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    db = get_db()
+
+    if request.method == "POST":
+        name = request.form["name"].strip()
+        if name:
+            db.execute(
+                "UPDATE users SET name = ? WHERE id = ?",
+                (name, session["user_id"])
+            )
+            db.commit()
+            session["user_name"] = name
+            flash("Profile updated successfully!")
+
+    user = db.execute(
+        "SELECT name, email FROM users WHERE id = ?",
+        (session["user_id"],)
+    ).fetchone()
+
+    db.close()
+    return render_template("profile.html", user=user)
+
+
 
 # PERSONALITY QUIZ
 @app.route("/quiz", methods=["GET", "POST"])

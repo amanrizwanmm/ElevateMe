@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Elevate Me</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Elevate Me</a>
+    <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+</nav>
+
+<main class="profile-page">
+    <div class="dashboard-card profile-card">
+        <p class="eyebrow">YOUR ACCOUNT</p>
+        <h1>My Profile</h1>
+
+        <form method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name"
+                   value="{{ user['name'] }}" required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   value="{{ user['email'] }}" disabled>
+
+            <button type="submit" class="btn full-width">
+                Update Profile
+            </button>
+        </form>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-secondary full-width">
+            Back to Dashboard
+        </a>
+    </div>
+</main>
+
+</body>
+</html>

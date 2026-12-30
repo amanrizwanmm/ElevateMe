@@ -563,3 +563,33 @@ input:focus {
     }
 }
 
+/* User Profile */
+
+.profile-page {
+    max-width: 500px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.profile-card h1 {
+    color: var(--purple-dark);
+    margin-bottom: 20px;
+}
+
+.profile-card label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.profile-card .btn {
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .profile-page {
+        margin: 25px auto;
+        padding: 15px;
+    }
+}
+
